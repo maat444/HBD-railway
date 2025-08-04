@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Panel Admin{% endblock %} - UNIVERSOMAAT444</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="{{ url_for('static', filename='js/admin/navigation.js') }}" defer></script>
+</head>
+<body>
+    <div class="admin-layout">
+        <!-- Sidebar con z-index más bajo -->
+        <aside class="admin-sidebar">
+            <div class="admin-brand">
+                <h1><i class="fas fa-columns"></i> Panel Admin</h1>
+                <p class="admin-user">{{ current_user.username }}</p>
+            </div>
+            <nav class="admin-nav">
+                <ul>
+                    <li>
+                        <a href="{{ url_for('admin_panel') }}" {% if request.endpoint == 'admin_panel' %}class="active"{% endif %}>
+                            <i class="fas fa-home"></i> Dashboard
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{{ url_for('new_post') }}" {% if request.endpoint == 'new_post' %}class="active"{% endif %}>
+                            <i class="fas fa-plus-circle"></i> Nuevo Post
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{{ url_for('blog') }}" target="_blank">
+                            <i class="fas fa-eye"></i> Ver Blog
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{{ url_for('logout') }}" class="logout-link">
+                            <i class="fas fa-sign-out-alt"></i> Cerrar Sesión
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Contenido principal con z-index más alto -->
+        <main class="admin-main">
+            <div class="content-wrapper">
+                {% block content %}{% endblock %}
+            </div>
+        </main>
+    </div>
+
+    {% block scripts %}{% endblock %}
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Manejar navegación
+            const navLinks = document.querySelectorAll('.admin-nav a:not(.logout-link)');
+            
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    // Remover clase active de todos los enlaces
+                    navLinks.forEach(l => l.classList.remove('active'));
+                    // Añadir clase active al enlace clickeado
+                    this.classList.add('active');
+                });
+            });
+
+            // Manejar cierre de sesión
+            document.querySelector('.logout-link').addEventListener('click', function(e) {
+                if (document.querySelector('form.post-form')) {
+                    if (!confirm('¿Estás seguro de que quieres salir? Los cambios no guardados se perderán.')) {
+                        e.preventDefault();
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>

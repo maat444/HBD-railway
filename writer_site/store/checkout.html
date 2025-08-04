@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - UNIVERSOMAAT444</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/store.css">
+    <script src="https://js.stripe.com/v3/"></script>
+</head>
+<body>
+    <div class="checkout-container">
+        <div class="product-details">
+            <h2>Tu compra</h2>
+            <div class="product-summary">
+                <img src="{{ product.image }}" alt="{{ product.title }}">
+                <div class="product-info">
+                    <h3>{{ product.title }}</h3>
+                    <p class="price">{{ product.price }}€</p>
+                </div>
+            </div>
+        </div>
+
+        <form id="payment-form">
+            <div id="payment-element"></div>
+            <button id="submit">Pagar ahora</button>
+            <div id="error-message"></div>
+        </form>
+    </div>
+
+    <script src="../js/checkout.js"></script>
+</body>
+</html>

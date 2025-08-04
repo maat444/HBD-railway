@@ -1,0 +1,146 @@
+:root {
+    --primary-color: #3498db;
+    --secondary-color: #2ecc71;
+    --background-color: #f5f6fa;
+    --node-bg: #fff;
+    --node-border: #2980b9;
+    --node-shadow: 0 2px 8px rgba(52,152,219,0.08);
+    --line-color: #b2bec3;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: var(--background-color);
+    margin: 0;
+    padding: 20px;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+header .info-msg {
+    background: #eaf6fb;
+    color: #2980b9;
+    padding: 8px 16px;
+    border-radius: 6px;
+    margin-bottom: 12px;
+    font-size: 0.95em;
+}
+
+#tree-container {
+    min-height: 600px;
+    background: white;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    overflow-x: auto;
+}
+
+.tree-level {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 40px;
+    margin-top: 20px;
+}
+
+.node {
+    background: var(--node-bg);
+    border: 2px solid var(--node-border);
+    border-radius: 8px;
+    box-shadow: var(--node-shadow);
+    padding: 14px 18px;
+    min-width: 160px;
+    margin: 10px auto;
+    text-align: center;
+    position: relative;
+    transition: box-shadow 0.2s;
+}
+
+.node:hover {
+    box-shadow: 0 4px 16px rgba(52,152,219,0.18);
+    border-color: var(--secondary-color);
+}
+
+.node strong {
+    font-size: 1.1em;
+    color: var(--primary-color);
+}
+
+.node small {
+    color: #636e72;
+}
+
+.node em {
+    color: #636e72;
+    font-size: 0.95em;
+}
+
+.node button {
+    margin: 6px 2px 0 2px;
+    padding: 4px 10px;
+    border: none;
+    border-radius: 4px;
+    background: var(--primary-color);
+    color: #fff;
+    cursor: pointer;
+    font-size: 0.95em;
+    transition: background 0.2s;
+}
+
+.node button.edit-person-btn {
+    background: var(--secondary-color);
+}
+
+.node button:hover {
+    background: #217dbb;
+}
+
+.node button.edit-person-btn:hover {
+    background: #27ae60;
+}
+
+.children-container {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 30px;
+    position: relative;
+    margin-top: 16px;
+}
+
+.children-container::before {
+    content: '';
+    position: absolute;
+    top: -16px;
+    left: 50%;
+    width: 2px;
+    height: 16px;
+    background: var(--line-color);
+    transform: translateX(-50%);
+}
+
+.connector {
+    width: 2px;
+    height: 20px;
+    background: var(--line-color);
+    margin: 0 auto;
+}
+
+.hidden {
+    display: none;
+}
+
+/* Responsive */
+@media (max-width: 700px) {
+    .tree-level, .children-container {
+        flex-direction: column;
+        gap: 10px;
+    }
+    .node {
+        min-width: 120px;
+        padding: 10px 8px;
+    }
+}

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Checkout - UNIVERSOMAAT444</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/store.css') }}">
+    <script src="https://www.paypal.com/sdk/js?client-id={{ paypal_client_id }}&currency=USD"></script>
+</head>
+<body>
+    <div class="checkout-container">
+        <div class="product-summary">
+            <h2>{{ product.title }}</h2>
+            <p class="price">USD {{ "%.2f"|format(product.price) }}</p>
+            <p class="description">{{ product.description }}</p>
+        </div>
+
+        <div id="paypal-button-container"></div>
+    </div>
+
+    <script>
+        paypal.Buttons({
+            createOrder: function(data, actions) {
+                return actions.order.create({
+                    purchase_units: [{
+                        amount: {
+                            value: '{{ "%.2f"|format(product.price) }}'
+                        },
+                        description: '{{ product.title }}'
+                    }]
+                });
+            },
+            onApprove: function(data, actions) {
+                return actions.order.capture().then(function(details) {
+                    window.location.href = '{{ url_for("payment.success") }}?orderID=' + data.orderID;
+                });
+            },
+            onError: function(err) {
+                window.location.href = '{{ url_for("payment.error") }}';
+            }
+        }).render('#paypal-button-container');
+    </script>
+</body>
+</html>

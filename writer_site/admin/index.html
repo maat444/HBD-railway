@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Administración - Sitio Web</title>
+    <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body>
+    <div class="admin-layout">
+        <nav class="admin-sidebar">
+            <h2>Panel de Control</h2>
+            <ul class="admin-menu">
+                <li><a href="#" data-section="hero">Sección Principal</a></li>
+                <li><a href="#" data-section="books">Libros</a></li>
+                <li><a href="#" data-section="slider">Slider/Fotos</a></li>
+                <li><a href="#" data-section="about">Sobre Mí</a></li>
+                <li><a href="#" data-section="contact">Contacto</a></li>
+            </ul>
+            <a href="../index.html" class="view-site">Ver Sitio Web</a>
+        </nav>
+
+        <main class="admin-content">
+            <!-- Sección Principal -->
+            <section id="hero" class="admin-section active">
+                <h2>Editar Sección Principal</h2>
+                <form id="heroForm" class="admin-form">
+                    <div class="form-group">
+                        <label>Título Principal</label>
+                        <input type="text" name="heroTitle" value="Fredy López Pérez">
+                    </div>
+                    <div class="form-group">
+                        <label>Subtítulo</label>
+                        <input type="text" name="heroSubtitle">
+                    </div>
+                    <div class="form-group">
+                        <label>Descripción</label>
+                        <textarea name="heroDescription" rows="3"></textarea>
+                    </div>
+                    <button type="submit">Guardar Cambios</button>
+                </form>
+            </section>
+
+            <!-- Sección Libros -->
+            <section id="books" class="admin-section">
+                <h2>Gestionar Libros</h2>
+                <button class="add-book">Añadir Nuevo Libro</button>
+                <div class="books-grid">
+                    <!-- Lista de libros aquí -->
+                </div>
+            </section>
+
+            <!-- Sección Slider -->
+            <section id="slider" class="admin-section">
+                <h2>Gestionar Slider/Fotos</h2>
+                <div class="image-upload">
+                    <input type="file" id="imageInput" accept="image/*" multiple>
+                    <label for="imageInput">Subir Imágenes</label>
+                </div>
+                <div class="image-grid">
+                    <!-- Imágenes subidas aquí -->
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="../js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+{
+    "hero": {
+        "title": "Fredy López Pérez",
+        "subtitle": "Escritor de humanidades",
+        "description": "Ensayista sobre problemáticas sociales"
+    },
+    "books": [
+        {
+            "title": "Libro 1",
+            "cover": "images/libro1.jpg",
+            "description": "Descripción del libro"
+        }
+    ],
+    "images": {
+        "slider": [
+            "slider/img1.jpg",
+            "slider/img2.jpg"
+        ]
+    }
+}

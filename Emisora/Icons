@@ -1,0 +1,51 @@
+import tkinter as tk
+from tkinter import filedialog
+from PIL import Image
+
+def cargar_imagen():
+    ruta_imagen = filedialog.askopenfilename(title="Cargar imagen", filetypes=[("Archivos de imagen", ".jpg .jpeg .png .bmp")])
+    if ruta_imagen:
+        entry_ruta_imagen.delete(0, tk.END)
+        entry_ruta_imagen.insert(tk.END, ruta_imagen)
+
+def convertir_imagen():
+    ruta_imagen = entry_ruta_imagen.get()
+    if not ruta_imagen:
+        label_estado.config(text="Error: No se ha cargado ninguna imagen", fg="red")
+        return
+
+    ruta_salida = filedialog.asksaveasfilename(title="Guardar icono", defaultextension=".ico", filetypes=[("Archivos icono", ".ico")])
+    if not ruta_salida:
+        return
+
+    try:
+        imagen = Image.open(ruta_imagen)
+        imagen.save(ruta_salida, format="ICO", sizes=[(32, 32)])
+        label_estado.config(text="Imagen convertida y guardada correctamente", fg="green")
+    except Exception as e:
+        label_estado.config(text=f"Error: {str(e)}", fg="red")
+
+# Crear ventana principal
+ventana_principal = tk.Tk()
+ventana_principal.title("Convertidor de imágenes a iconos")
+
+# Crear etiqueta y entrada para ruta de la imagen
+label_ruta_imagen = tk.Label(ventana_principal, text="Ruta de la imagen:")
+label_ruta_imagen.grid(row=0, column=0, padx=5, pady=5)
+entry_ruta_imagen = tk.Entry(ventana_principal, width=50)
+entry_ruta_imagen.grid(row=0, column=1, padx=5, pady=5)
+
+# Crear botón para cargar imagen
+boton_cargar_imagen = tk.Button(ventana_principal, text="Cargar imagen", command=cargar_imagen)
+boton_cargar_imagen.grid(row=0, column=2, padx=5, pady=5)
+
+# Crear botón para convertir imagen
+boton_convertir_imagen = tk.Button(ventana_principal, text="Convertir imagen", command=convertir_imagen)
+boton_convertir_imagen.grid(row=1, column=1, padx=5, pady=5)
+
+# Crear etiqueta para mostrar estado
+label_estado = tk.Label(ventana_principal, text="")
+label_estado.grid(row=2, column=1, padx=5, pady=5)
+
+# Iniciar ventana principal
+ventana_principal.mainloop()

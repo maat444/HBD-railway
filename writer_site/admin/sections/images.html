@@ -1,0 +1,39 @@
+<div class="section-container">
+    <h2>Gestionar Imágenes</h2>
+    
+    <div class="upload-section">
+        <h3>Subir Nuevas Imágenes</h3>
+        <form id="imageUploadForm" class="admin-form">
+            <div class="form-group">
+                <label for="imageSection">Sección</label>
+                <select id="imageSection" name="section" required>
+                    <option value="slider">Slider Principal</option>
+                    <option value="gallery">Galería</option>
+                    <option value="books">Portadas de Libros</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="imageFiles">Seleccionar Imágenes</label>
+                <input type="file" id="imageFiles" name="images[]" multiple accept="image/*">
+                <div id="uploadPreview" class="image-preview-grid"></div>
+            </div>
+
+            <button type="submit" class="upload-button">Subir Imágenes</button>
+        </form>
+    </div>
+
+    <div class="manage-images">
+        <h3>Imágenes Existentes</h3>
+        <div class="image-filters">
+            <button class="filter-btn active" data-section="all">Todas</button>
+            <button class="filter-btn" data-section="slider">Slider</button>
+            <button class="filter-btn" data-section="gallery">Galería</button>
+            <button class="filter-btn" data-section="books">Portadas</button>
+        </div>
+
+        <div id="imageGallery" class="image-grid">
+            <!-- Las imágenes se cargarán dinámicamente aquí -->
+        </div>
+    </div>
+</div>

@@ -1,0 +1,144 @@
+{% extends "admin/base.html" %}
+
+{% block title %}Nuevo Post{% endblock %}
+
+{% block content %}
+<div class="post-editor">
+    <form method="POST" class="post-form" id="newPostForm">
+        <div class="post-form-header">
+            <!-- Título -->
+            <div class="title-section">
+                <input type="text" id="title" name="title" 
+                       class="title-input"
+                       placeholder="Título del post..."
+                       required>
+            </div>
+
+            <!-- Meta información -->
+            <div class="post-meta-section">
+                <div class="form-group">
+                    <label for="category">
+                        <i class="fas fa-folder"></i> Categoría
+                    </label>
+                    <select id="category" name="category" class="form-control">
+                        <option value="">Seleccionar categoría...</option>
+                        <option value="Humanidades">Humanidades</option>
+                        <option value="Administración">Administración</option>
+                        <option value="Sociedad">Sociedad</option>
+                        <option value="Otros">Otros</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="tags">
+                        <i class="fas fa-tags"></i> Etiquetas
+                    </label>
+                    <input type="text" id="tags" name="tags" 
+                           class="form-control"
+                           placeholder="Separar con comas...">
+                </div>
+            </div>
+
+            <!-- Extracto -->
+            <div class="form-group">
+                <label for="excerpt">
+                    <i class="fas fa-quote-right"></i> Extracto
+                </label>
+                <textarea id="excerpt" name="excerpt" 
+                         class="form-control"
+                         rows="3"
+                         placeholder="Breve descripción del post..."></textarea>
+            </div>
+        </div>
+
+        <!-- Editor de contenido -->
+        <div class="content-editor">
+            <label for="content">
+                <i class="fas fa-pen"></i> Contenido
+            </label>
+            <textarea id="content" name="content" required
+                      placeholder="Escribe tu post aquí..."></textarea>
+        </div>
+
+        <!-- Botones de acción -->
+        <div class="post-form-actions">
+            <button type="submit" class="btn btn-primary">
+                <i class="fas fa-paper-plane"></i> Publicar
+            </button>
+            <button type="button" class="btn btn-secondary" id="saveDraft">
+                <i class="fas fa-save"></i> Guardar borrador
+            </button>
+            <a href="{{ url_for('admin_panel') }}" class="btn btn-outline">
+                <i class="fas fa-times"></i> Cancelar
+            </a>
+        </div>
+    </form>
+</div>
+
+{% block scripts %}
+{{ super() }}
+<script>
+    // Manejo de formulario y autoguardado
+    const form = document.getElementById('newPostForm');
+    let autosaveTimer;
+
+    // Función para guardar borrador
+    function saveDraft() {
+        const formData = {
+            title: document.getElementById('title').value,
+            category: document.getElementById('category').value,
+            tags: document.getElementById('tags').value,
+            excerpt: document.getElementById('excerpt').value,
+            content: document.getElementById('content').value,
+            lastSaved: new Date().toLocaleString()
+        };
+        localStorage.setItem('postDraft', JSON.stringify(formData));
+        showNotification('Borrador guardado', 'success');
+    }
+
+    // Cargar borrador si existe
+    window.addEventListener('load', () => {
+        const savedDraft = localStorage.getItem('postDraft');
+        if (savedDraft) {
+            const draft = JSON.parse(savedDraft);
+            Object.keys(draft).forEach(key => {
+                const element = document.getElementById(key);
+                if (element) element.value = draft[key];
+            });
+        }
+    });
+
+    // Autoguardado cada 30 segundos
+    function setupAutosave() {
+        clearInterval(autosaveTimer);
+        autosaveTimer = setInterval(saveDraft, 30000);
+    }
+
+    setupAutosave();
+
+    // Guardar borrador manualmente
+    document.getElementById('saveDraft').addEventListener('click', () => {
+        saveDraft();
+        setupAutosave();
+    });
+
+    // Limpiar borrador al enviar
+    form.addEventListener('submit', () => {
+        localStorage.removeItem('postDraft');
+        clearInterval(autosaveTimer);
+    });
+
+    // Notificaciones
+    function showNotification(message, type = 'info') {
+        const notification = document.createElement('div');
+        notification.className = `notification ${type}`;
+        notification.innerHTML = `
+            <i class="fas fa-${type === 'success' ? 'check-circle' : 'info-circle'}"></i>
+            ${message}
+        `;
+        document.body.appendChild(notification);
+        setTimeout(() => notification.remove(), 3000);
+    }
+</script>
+{% endblock %}
+{% endblock %}

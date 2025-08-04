@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Panel de Administración</title>
+    <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body class="login-page">
+    <div class="login-container">
+        <!-- Paso 1: Formulario de credenciales -->
+        <form id="credentialsForm" class="login-form">
+            <h1>Acceso al Panel</h1>
+            <div class="form-group">
+                <label for="username">Usuario</label>
+                <input type="text" id="username" name="username" required>
+            </div>
+            <div class="form-group">
+                <label for="password">Contraseña</label>
+                <input type="password" id="password" name="password" required>
+            </div>
+            <button type="submit">Continuar</button>
+        </form>
+
+        <!-- Paso 2: Verificación SMS (inicialmente oculto) -->
+        <form id="smsVerificationForm" class="login-form" style="display: none;">
+            <h2>Verificación SMS</h2>
+            <p>Se ha enviado un código a tu número registrado</p>
+            <div class="form-group">
+                <label for="smsCode">Código de Verificación</label>
+                <input type="text" id="smsCode" name="smsCode" maxlength="6" required>
+            </div>
+            <button type="submit">Verificar</button>
+            <button type="button" id="resendCode">Reenviar código</button>
+            <div class="timer">Tiempo restante: <span id="countdown">03:00</span></div>
+        </form>
+    </div>
+
+    <script src="../js/admin/login.js"></script>
+</body>
+</html>

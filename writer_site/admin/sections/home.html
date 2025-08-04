@@ -1,0 +1,28 @@
+<div class="section-container">
+    <h2>Editar Página Principal</h2>
+    
+    <form id="heroForm" class="admin-form">
+        <div class="form-group">
+            <label for="heroTitle">Título Principal</label>
+            <input type="text" id="heroTitle" name="title" value="Fredy López Pérez">
+        </div>
+
+        <div class="form-group">
+            <label for="heroSubtitle">Subtítulo</label>
+            <input type="text" id="heroSubtitle" name="subtitle" value="Escritor de humanidades y/o administración humanística">
+        </div>
+
+        <div class="form-group">
+            <label for="heroDescription">Descripción</label>
+            <textarea id="heroDescription" name="description" rows="3">Ensayista sobre la comprensión de problemáticas sociales actuales.</textarea>
+        </div>
+
+        <div class="form-group">
+            <label for="heroImage">Imagen de Fondo</label>
+            <input type="file" id="heroImage" name="background_image" accept="image/*">
+            <div id="currentHeroImage" class="image-preview"></div>
+        </div>
+
+        <button type="submit" class="save-button">Guardar Cambios</button>
+    </form>
+</div>

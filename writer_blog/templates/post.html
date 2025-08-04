@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ post.title }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <a href="{{ url_for('blog') }}">&larr; Volver al blog</a>
+        <article class="post">
+            <h1>{{ post.title }}</h1>
+            <div class="post-meta">
+                {{ post.date.strftime('%Y-%m-%d') }}
+            </div>
+            <div class="post-content">
+                {{ post.content|safe }}
+            </div>
+        </article>
+    </div>
+</body>
+</html>
